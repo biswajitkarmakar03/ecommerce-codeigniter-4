@@ -71,7 +71,6 @@ class AuthController extends BaseController
         return redirect()->back()->with('error', 'Invalid Username or Password');
     }
 
-
     public function logout()
     {
         session()->destroy();

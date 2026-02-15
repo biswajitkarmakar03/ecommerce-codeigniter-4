@@ -27,12 +27,12 @@
 
       <div class="d-flex align-items-center gap-3">
 
-        <a href="#" class="position-relative text-dark">
+        <!-- <a href="#" class="position-relative text-dark">
           <i class="bi bi-cart3 fs-5"></i>
           <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
             2
           </span>
-        </a>
+        </a> -->
 
         <?php if ($session->get('isLoggedIn')): ?>
 

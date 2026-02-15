@@ -5,7 +5,13 @@
     <div class="row">
         <div class="col-sm-10 mt-5">
 
-        <h2>This is user dashboard</h2>
+        <h3>
+            <?php $session = session(); ?>
+            <a class="nav-link"
+                href="<?= base_url($session->get('user_type') == 'admin' ? 'admin_dashboard' : 'user_dashboard') ?>">
+                Welcome back <?= esc($session->get('username')) ?>!
+            </a>
+        </h3>
 
         </div>
 
