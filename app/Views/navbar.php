@@ -1,3 +1,5 @@
+<?php $session = session(); ?>
+
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container">
 
@@ -25,17 +27,6 @@
 
       <div class="d-flex align-items-center gap-3">
 
-        <!-- Search -->
-        <!-- <form class="d-flex">
-          <input class="form-control form-control-sm me-2"
-                 type="search"
-                 placeholder="Search"
-                 aria-label="Search">
-          <button class="btn btn-outline-dark btn-sm" type="submit">
-            <i class="bi bi-search"></i>
-          </button>
-        </form> -->
-
         <a href="#" class="position-relative text-dark">
           <i class="bi bi-cart3 fs-5"></i>
           <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
@@ -43,7 +34,20 @@
           </span>
         </a>
 
-        <a href="<?= base_url() ?>login" class="text-dark fs-5 px-2"><i class="bi bi-person-circle"></i></a>
+        <?php if ($session->get('isLoggedIn')): ?>
+
+          <a class="nav-link"
+             href="<?= base_url($session->get('user_type') == 'admin' ? 'admin_dashboard' : 'user_dashboard') ?>">
+             <?= esc($session->get('username')) ?>
+          </a>
+          <a href="<?= base_url('logout') ?>" class="text-dark fs-5 px-2 text-decoration-none">
+            <i class="bi bi-person-circle"></i> Logout
+          </a>
+        <?php else: ?>
+          <a href="<?= base_url('login') ?>" class="text-dark fs-5 px-2 text-decoration-none">
+            <i class="bi bi-person-circle"></i> Login
+          </a>
+        <?php endif; ?>
 
       </div>
     </div>

@@ -17,5 +17,10 @@ $routes->get('/logout', 'AuthController::logout');
 
 $routes->get('/user_dashboard', 'DashboardController::user_dashboard');
 $routes->get('/admin_dashboard', 'DashboardController::admin_dashboard');
+$routes->get('/users', 'DashboardController::users');
+
+$routes->get('/profile', 'ProfileController::profile');
+
+
 
 

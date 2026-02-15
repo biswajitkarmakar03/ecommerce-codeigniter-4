@@ -55,6 +55,7 @@ class AuthController extends BaseController
 
             $session->set([
                 'user_id'    => $user['id'],
+                'username' => $user['username'],
                 'user_email' => $user['email'],
                 'user_type'  => $user['user_type'], 
                 'isLoggedIn' => true
@@ -74,6 +75,6 @@ class AuthController extends BaseController
     public function logout()
     {
         session()->destroy();
-        return redirect()->to('/landing');
+        return redirect()->to(base_url());
     }
 }

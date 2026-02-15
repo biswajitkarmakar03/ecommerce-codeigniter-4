@@ -3,26 +3,14 @@
 
 <div class="container">
     <div class="row">
-        <div class="col-sm-12 mt-5">
+        <div class="col-sm-10 mt-5">
 
-        <h2>List of all registered users </h2>
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>Username</th>
-                        <th>Email</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach($users as $user): ?>
-                    <tr>
-                        <td><?= $user['username'] ?></td>
-                        <td><?= $user['email'] ?></td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+        <h2>This is user dashboard</h2>
 
+        </div>
+
+        <div class="col-sm-2 mt-5">
+            <a href="<?= base_url('profile') ?>" class="btn btn-dark">Edit Profile</a>
         </div>
     </div>
 </div>

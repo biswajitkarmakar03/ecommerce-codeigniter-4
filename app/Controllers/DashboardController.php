@@ -7,22 +7,18 @@ use App\Models\UserModel;
 class DashboardController extends BaseController
 {
 
-    public function user_dashboard (){
-        $model = new UserModel(); 
-        $users = $model -> findAll(); 
-        return view('Dashboard/user_dashboard', ['users' => $users]); 
+    public function user_dashboard(){
+        return view('Dashboard/user_dashboard'); 
     }
 
-   public function admin_dashboard()
-    {
-        if (session()->get('user_type') !== 'admin') {
-            return redirect()->to('login');
-        }
+    public function admin_dashboard (){
+        return view('Dashboard/admin_dashboard'); 
+    }
 
-        $userModel = new UserModel();
-        $data['users'] = $userModel->findAll();
-
-        return view('admin_dashboard', $data);
+    public function users (){
+        $model = new UserModel(); 
+        $users = $model -> findAll(); 
+        return view('Dashboard/users', ['users' => $users]); 
     }
 
 }
